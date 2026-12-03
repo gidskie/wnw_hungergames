@@ -1,0 +1,213 @@
+# ============================================================
+#  Hunger Games 1.2.0 - config.yml   (MiniMessage formatting is used)
+# ============================================================
+config-version: "0"   # managed automatically - do not edit. On updates your values are kept and new options are added.
+
+prefix: "<bold><grey>[<reset><yellow>Hunger Games<bold><grey>]<reset> "
+
+arenas:
+  avoid-repeat: true             # the random arena is never the one that was just played (if others exist)
+
+voting:
+  map: true                      # players vote for a specific map or "random" in the waiting lobby
+  mode: true                     # players vote for solo or teams (the most votes win, ties are random)
+                                 # with no votes, game.mode below is used
+
+game:
+  duration-seconds: 300          # 5 minutes, fully customizable
+  min-players: 2
+  mode: SOLO                     # SOLO | TEAMS - the default when nobody votes
+  team-size: 2                   # team size; players are split EVENLY (team sizes differ by at most 1)
+  friendly-fire: false
+  lobby-countdown-seconds: 30    # waiting-lobby countdown before a random arena is chosen
+  freeze-countdown-seconds: 10   # tributes stand on their plates
+  grace-seconds: 15              # no PvP right after the horn
+  end-delay-seconds: 10          # victory time before everyone is sent back
+  player-tags: HIDDEN            # HIDDEN | TEAMMATES | VISIBLE
+  hide-tags-via-tab: true        # if the TAB plugin is installed, ask TAB to hide name tags (TAB overrides our own teams)
+  allow-block-break: true        # everything is rolled back after the match anyway
+  allow-block-place: true
+
+border:
+  # Per-arena size/center: /hg arena setborder <name> <size|auto>, /hg arena setfinalborder <name> <size|auto>
+  # and /hg arena setcenter <name>. The two values below are only defaults for arenas that don't set their own.
+  initial-size: 140              # arenas without a size and without pos1/pos2 use this
+  final-size: 20
+  shrink-start-seconds: 60
+  finish-before-end-seconds: 20  # border reaches final-size this many seconds before time is up
+  damage-base: 1.0               # hp per second outside the border at the start
+  damage-max: 6.0                # hp per second once the border is fully closed
+
+cornucopia:
+  radius: 12                     # registered chests within this radius of the arena center are cornucopia chests
+
+refills:
+  map-chests-at-seconds: [100, 200]
+  cornucopia-at-seconds: [120, 220]
+
+airdrop:
+  enabled: true
+  interval-seconds: 30
+  first-after-seconds: 30
+  glass: RED_STAINED_GLASS       # tints the beacon beam
+  sound: block.end_portal.spawn  # played to everyone
+
+weather:
+  force: ""                      # WINTER | SUNNY | THUNDERSTORM  (empty = random)
+  chances: { winter: 1, sunny: 1, thunderstorm: 1 }
+  winter:
+    slowness-after-seconds: 30   # outside (no roof overhead) this long -> Slowness I
+    freeze-after-seconds: 60     # outside this long -> frozen, losing hp
+    shelter-recovery-per-second: 3
+    freeze-damage: 1.0
+    freeze-damage-interval-seconds: 2
+  thunderstorm:
+    strike-chance-per-second: 0.015   # per player standing outside
+    strike-cooldown-seconds: 20
+    damage: 3.0                       # hp (1.5 hearts)
+    armor-durability-loss-percent: 50 # of each armor piece's max durability
+
+events:
+  enabled: true
+  first-after-seconds: 45
+  interval-seconds: 60
+  duration-seconds: 40             # default length; override per event under `durations`
+  enabled-events: [POISON_WATER, LOW_GRAVITY, BLOOD_MOON, SUPPLY_SURGE, ACID_RAIN, MUTT_HORDE, EXTREME_HUNGER]
+  durations:
+    ACID_RAIN: 40
+    MUTT_HORDE: 45
+    EXTREME_HUNGER: 40
+  poison-water-damage: 1.0         # hp per second while standing in water
+  acid-rain:
+    only-outdoors: true            # a roof overhead protects you
+    armor-durability-per-second: 5 # durability lost by EACH armor piece every second
+    heart-damage: 0.5              # hp per second when the player wears no armor
+  mutt-horde:
+    mobs: [ZOMBIE, SKELETON, SPIDER]   # baby zombies are never spawned
+    count: 6
+    spawn-distance: 14
+    drops:                         # every horde mob drops exactly ONE random item from this list
+      - { item: COAL, weight: 8, amount: 1-3 }
+      - { item: IRON_INGOT, weight: 6, amount: 1-2 }
+      - { item: GOLD_INGOT, weight: 4, amount: 1-2 }
+      - { item: DIAMOND, weight: 1 }
+  extreme-hunger:
+    food-per-second: 1             # food points lost per second once saturation is gone
+    hunger-effect-level: 2
+
+mutts:
+  enabled: true
+  health: 40.0
+  damage: 6.0
+  speed: 0.28
+  lifetime-seconds: 0             # 0 = until killed / game ends
+  drop-armor-on-death: true       # the dead tribute's armor drops when the mutt dies
+  fallback-nearest-tribute: true  # if killer is dead, hunt the nearest tribute
+
+bounty:
+  enabled: true
+  interval-seconds: 60
+  glow-seconds: 10
+  min-kills: 1
+  reward-speed-seconds: 20
+  reward-regeneration-seconds: 10
+
+death-cam:
+  enabled: true
+  seconds: 6
+  overlay: true                   # pumpkin vignette while spectating the killer
+
+reset:
+  blocks-per-tick: 5000
+
+# ------------------------------------------------------------
+#  LOOT   item: MATERIAL, weight: relative chance, amount: 1 or 1-3
+#         optional: enchants: {sharpness: 1}, name: "<gold>Custom Name"
+# ------------------------------------------------------------
+loot:
+  map:
+    min-items: 2
+    max-items: 4
+    items:
+      - { item: WOODEN_AXE, weight: 6 }
+      - { item: STONE_SWORD, weight: 6 }
+      - { item: GOLDEN_SWORD, weight: 4 }
+      - { item: LEATHER_CHESTPLATE, weight: 6 }
+      - { item: LEATHER_HELMET, weight: 6 }
+      - { item: LEATHER_LEGGINGS, weight: 6 }
+      - { item: LEATHER_BOOTS, weight: 6 }
+      - { item: CHAINMAIL_CHESTPLATE, weight: 3 }
+      - { item: GOLDEN_HELMET, weight: 4 }
+      - { item: BREAD, weight: 10, amount: 2-4 }
+      - { item: APPLE, weight: 8, amount: 1-3 }
+      - { item: COOKED_PORKCHOP, weight: 6, amount: 1-3 }
+      - { item: BAKED_POTATO, weight: 6, amount: 2-4 }
+      - { item: ARROW, weight: 6, amount: 4-10 }
+      - { item: BOW, weight: 3 }
+      - { item: SNOWBALL, weight: 5, amount: 4-8 }
+      - { item: FISHING_ROD, weight: 3 }
+      - { item: COBWEB, weight: 3, amount: 1-3 }
+  airdrop:
+    min-items: 3
+    max-items: 6
+    items:
+      - { item: DIAMOND_SWORD, weight: 4 }
+      - { item: DIAMOND_CHESTPLATE, weight: 3 }
+      - { item: DIAMOND_HELMET, weight: 3 }
+      - { item: IRON_CHESTPLATE, weight: 6 }
+      - { item: IRON_LEGGINGS, weight: 6 }
+      - { item: BOW, weight: 5, enchants: { power: 2 } }
+      - { item: ARROW, weight: 6, amount: 8-16 }
+      - { item: GOLDEN_APPLE, weight: 8, amount: 1-2 }
+      - { item: ENDER_PEARL, weight: 5, amount: 1-2 }
+      - { item: TNT, weight: 4, amount: 2-4 }
+      - { item: FLINT_AND_STEEL, weight: 4 }
+      - { item: COOKED_BEEF, weight: 8, amount: 4-8 }
+      - { item: TOTEM_OF_UNDYING, weight: 1 }
+  cornucopia:
+    base:
+      min-items: 6
+      max-items: 10
+      items:
+        - { item: IRON_SWORD, weight: 8 }
+        - { item: DIAMOND_SWORD, weight: 2 }
+        - { item: IRON_HELMET, weight: 6 }
+        - { item: IRON_CHESTPLATE, weight: 6 }
+        - { item: IRON_LEGGINGS, weight: 6 }
+        - { item: IRON_BOOTS, weight: 6 }
+        - { item: BOW, weight: 8 }
+        - { item: ARROW, weight: 10, amount: 8-16 }
+        - { item: SHIELD, weight: 4 }
+        - { item: GOLDEN_APPLE, weight: 6, amount: 1-2 }
+        - { item: COOKED_BEEF, weight: 10, amount: 3-6 }
+        - { item: ENDER_PEARL, weight: 3 }
+        - { item: FLINT_AND_STEEL, weight: 3 }
+        - { item: TNT, weight: 3, amount: 1-2 }
+        - { item: COBWEB, weight: 4, amount: 2-4 }
+    # Adaptive scaling by PERCENTAGE of players still alive (alive / players at start). The first tier (lowest
+    # max-alive-percent) that matches adds `bonus-items` extra rolls. 100% (game start) never matches a tier.
+    tiers:
+      - max-alive-percent: 75
+        bonus-items: 2
+        items:
+          - { item: DIAMOND_CHESTPLATE, weight: 4 }
+          - { item: DIAMOND_LEGGINGS, weight: 4 }
+          - { item: CROSSBOW, weight: 4, enchants: { quick_charge: 1 } }
+          - { item: GOLDEN_APPLE, weight: 6, amount: 2-3 }
+      - max-alive-percent: 50
+        bonus-items: 3
+        items:
+          - { item: DIAMOND_SWORD, weight: 6, enchants: { sharpness: 1 } }
+          - { item: DIAMOND_HELMET, weight: 5, enchants: { protection: 1 } }
+          - { item: DIAMOND_BOOTS, weight: 5 }
+          - { item: BOW, weight: 5, enchants: { power: 2, punch: 1 } }
+          - { item: ENCHANTED_GOLDEN_APPLE, weight: 2 }
+      - max-alive-percent: 25
+        bonus-items: 4
+        items:
+          - { item: NETHERITE_SWORD, weight: 3 }
+          - { item: NETHERITE_CHESTPLATE, weight: 3 }
+          - { item: DIAMOND_SWORD, weight: 6, enchants: { sharpness: 2, fire_aspect: 1 } }
+          - { item: TOTEM_OF_UNDYING, weight: 5 }
+          - { item: ENCHANTED_GOLDEN_APPLE, weight: 5 }
+          - { item: ENDER_PEARL, weight: 5, amount: 2-3 }
